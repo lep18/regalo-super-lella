@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il catalogo di Babbo Natale</title>
+<meta name="claude:search" content="Un catalogo natalizio scherzoso dedicato a Super Lella, in cui si sceglie il proprio regalo tra prodotti veri fotografati: una ventina di regali, dall'anello con diamante alla patata, dalla Luna alla Gioconda. Ogni regalo sbagliato risponde con una scusa buffa di Babbo Natale, delle renne o degli elfi; dopo qualche tentativo compare come nuovo arrivo la lampada Cindy di Kartell; poi si sceglie il colore originale come in un configuratore e si conferma l'ordine. Sfondo rosso con neve, schede bianche e dettagli dorati.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#9e1426,#5a0a16);--bg2:light-dark(#7d0e1d,#3f0710);--card:light-dark(#ffffff,#24131a);--ink:light-dark(#2a0d12,#fbeff1);--soft:light-dark(#6b4a50,#cdb3b8);--gold:#f4c34d;--pine:light-dark(#1f6b45,#4fbf86);--line:light-dark(#f0dfe2,#3d2730)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg),var(--bg2));background-attachment:fixed;color:#fff;font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:28px 16px 40px}
+h1,h2{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;line-height:1.05;margin:0 0 8px}
+h1{font-size:clamp(40px,10vw,60px)}
+h2{font-size:clamp(32px,7vw,44px)}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:#ffe9ec;max-width:34em}
+.screen{display:none;animation:in .45s ease both}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:48px;padding:12px 26px;font-weight:800;font-size:17px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.primary{background:var(--gold);color:#3a1a00;box-shadow:0 6px 0 #c2902a}
+.primary:active{transform:translateY(3px);box-shadow:0 3px 0 #c2902a}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.hero{text-align:center;padding-top:5vh}
+.badge{display:inline-block;background:var(--gold);color:#3a1a00;font-weight:800;padding:6px 16px;border-radius:999px;font-size:15px;margin-bottom:14px;transform:rotate(-3deg)}
+.cape{width:min(230px,58vw);height:auto;margin:6px auto 16px;display:block;filter:drop-shadow(0 12px 24px #0006)}
+.hero .lead{margin:0 auto 26px}
+.top{margin-bottom:18px}
+.tries{font-size:15px;color:#ffd6dc;margin-top:4px;min-height:1.5em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.item{position:relative;background:var(--card);color:var(--ink);border-radius:20px;padding:10px 10px 14px;text-align:left;border:0;display:flex;flex-direction:column;gap:4px;box-shadow:0 10px 24px #0004;transition:transform .2s;font-weight:400;font-size:16px;min-height:0}
+.item:hover{transform:translateY(-3px) rotate(-.5deg)}
+.item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#fff;margin-bottom:6px;display:block}
+.item img.white{object-fit:contain;padding:6px}
+.item .brand{font-size:12px;letter-spacing:.02em;color:var(--soft);font-weight:800}
+.item b{font-size:16px;line-height:1.25}
+.item .price{font-weight:800;color:var(--pine);font-size:15px;margin-top:auto}
+.mysimg{width:100%;aspect-ratio:1;border-radius:14px;margin-bottom:6px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#c8102e 0 18px,#fff 18px 36px);position:relative;overflow:hidden}
+.mysimg::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 44%,#d4a017 44% 56%,transparent 56%),linear-gradient(0deg,transparent 44%,#d4a017 44% 56%,transparent 56%)}
+.mysimg span{position:relative;width:46%;aspect-ratio:1;border-radius:50%;background:#1d6b40;color:#fff;display:grid;place-items:center;font:700 clamp(40px,12vw,72px)/1 "Mountains of Christmas",cursive;box-shadow:0 6px 18px #0005}
+.item.mystery::after{content:"Prossimamente";position:absolute;top:22px;left:-4px;background:#d4a017;color:#3a1a00;font-size:13px;font-weight:800;padding:4px 10px;border-radius:0 8px 8px 0}
+.item.no img{filter:grayscale(1) opacity(.55)}
+.item.no::after{content:"Non disponibile";position:absolute;top:22px;left:-4px;background:#2a0d12;color:#fff;font-size:13px;font-weight:800;padding:4px 10px;border-radius:0 8px 8px 0}
+.item.new::after{content:"Nuovo arrivo";position:absolute;top:22px;left:-4px;background:var(--pine);color:#fff;font-size:13px;font-weight:800;padding:4px 10px;border-radius:0 8px 8px 0}
+.item.appear{animation:pop .7s cubic-bezier(.3,1.6,.5,1) .3s both}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.item.pulse{animation:glow .8s ease-in-out 3}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);z-index:6;width:min(420px,calc(100% - 32px));background:var(--card);color:var(--ink);border-radius:20px;padding:16px 18px;box-shadow:0 14px 40px #0007;transition:transform .45s cubic-bezier(.3,1.4,.5,1);text-align:center}
+#toast.on{transform:translate(-50%,0)}
+#toast b{display:block;font-size:18px;margin-bottom:4px}
+#toast p{font-size:15px;margin:0 0 10px;color:var(--soft)}
+.item.hint{animation:glow 1.6s ease-in-out infinite}
+.item.hint::before{content:"psst… Lella, questa?";position:absolute;top:-12px;right:8px;background:var(--gold);color:#3a1a00;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;z-index:2}
+@keyframes glow{50%{box-shadow:0 0 0 6px var(--gold),0 10px 30px #f4c34d88}}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-7px) rotate(-1deg)}40%,80%{transform:translateX(7px) rotate(1deg)}}
+#pop{position:fixed;inset:0;z-index:5;display:none;place-items:center;padding:16px;background:#1a0408b3;backdrop-filter:blur(3px)}
+#pop.on{display:grid}
+.box{background:var(--card);color:var(--ink);border-radius:24px;max-width:420px;width:100%;padding:24px 22px 22px;text-align:center;animation:boing .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes boing{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.box svg{width:100px;height:100px;display:block;margin:0 auto 6px}
+.box h2{color:light-dark(#b0182c,#ff8a98)}
+.box p{font-size:17px}
+.panel{background:var(--card);color:var(--ink);border-radius:24px;padding:20px;box-shadow:0 14px 34px #0005}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:680px){.pdp{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}}
+.shot{background:#fff;border-radius:18px;display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+.pdp h3{font-size:30px;margin:0;line-height:1.1}
+.by{color:var(--soft);margin-bottom:8px}
+.cost{font-size:24px;font-weight:800;margin:6px 0 4px}
+.cost s{font-size:17px;color:var(--soft);font-weight:400;margin-left:6px}
+.free{color:var(--pine);font-weight:800}
+.col{margin-top:14px;font-size:15px}
+.col b{text-transform:capitalize}
+.sws{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 18px}
+.sw{width:52px;height:52px;border-radius:50%;padding:0;min-height:0;overflow:hidden;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line)}
+.sw img{width:100%;height:100%;object-fit:cover;display:block}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--pine);transform:scale(1.08)}
+.done{text-align:center}
+.done .panel{max-width:520px;margin:0 auto}
+.done .shot{max-width:280px;margin:0 auto}
+.receipt{border-top:2px dashed var(--line);border-bottom:2px dashed var(--line);margin:14px 0;padding:12px 0;font-size:16px;text-align:left}
+.receipt div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.wa{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;background:#1f8f4e;color:#fff;font-weight:800;text-decoration:none}
+.small{font-size:14px;color:var(--soft)}
+footer{text-align:center;font-size:14px;color:#ffd6dcbb;margin-top:30px;line-height:1.5}
+.credits{font-size:13px;color:#ffd6dcbb;text-align:center;margin:20px auto 0;max-width:520px;line-height:1.5}
+.gate{max-width:480px;margin:6vh auto 0;text-align:center}
+.gate svg{width:96px;height:96px;display:block;margin:0 auto 4px}
+.gate h2{color:light-dark(#b0182c,#ff8a98)}
+.gate label{display:block;font-weight:800;font-size:19px;margin:16px 0 10px}
+.gate form{display:flex;flex-direction:column;gap:12px}
+.gate input{font:inherit;font-size:18px;min-height:52px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:light-dark(#fff,#1a0d12);color:var(--ink);text-align:center}
+.gate input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#gateMsg{min-height:3em;margin:12px 0 0;font-weight:700;color:light-dark(#b0182c,#ff8a98)}
+#gateMsg.ok{color:var(--pine)}
+.gift{margin:10px auto 0;text-align:center}
+.gift button{background:none;padding:0;border-radius:24px;min-height:0;display:block;margin:0 auto;cursor:pointer}
+.gift svg{width:min(260px,66vw);height:auto;display:block;overflow:visible;filter:drop-shadow(0 14px 24px #0007)}
+#giftMsg{font-size:19px;font-weight:800;margin-top:14px;color:#ffe9ec}
+.wiggle{animation:wiggle .5s}
+@keyframes wiggle{20%{transform:rotate(-6deg) scale(1.04)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+#lid{transition:transform .9s cubic-bezier(.2,.8,.3,1),opacity .9s;transform-origin:100px 60px}
+.open #lid{transform:translate(70px,-160px) rotate(35deg);opacity:0}
+.open #giftBody{animation:fadeBox .6s .5s forwards}
+@keyframes fadeBox{to{opacity:0;transform:scale(.6)}}
+#giftBody{transform-origin:100px 150px}
+#donePanel.hidden,#doneTitle.hidden,#credits.hidden{display:none}
+.done h1{padding-inline:44px}
+#mute{position:fixed;top:12px;right:12px;z-index:7;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;background:#ffffff26;color:#fff;display:grid;place-items:center;backdrop-filter:blur(4px)}
+#mute svg{width:24px;height:24px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main>
+
+  <section class="screen on" id="s-intro">
+    <div class="hero">
+      <div class="badge">Consegna speciale per Super Lella</div>
+      <h1>Ho, ho, ho, Lella!</h1>
+      <svg class="cape" viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M70 70 30 170q70 22 140 0L130 70z" fill="#f4c34d"/>
+        <path d="M70 70 30 170q70 22 140 0L130 70z" fill="none" stroke="#c2902a" stroke-width="4"/>
+        <circle cx="100" cy="62" r="34" fill="#fff"/>
+        <path d="M84 52 100 38l16 14-6 22H90z" fill="#b0182c"/>
+        <text x="100" y="70" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="22" fill="#fff">L</text>
+        <path d="M58 150l8-6M142 150l-8-6M100 110v14" stroke="#c2902a" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <p class="lead" id="hello">Babbo Natale ha saputo che quest'anno sei stata super (come sempre). Per questo ha preparato un catalogo solo per te: scegli il regalo che desideri… se ci riesci.</p>
+      <button class="primary" id="go">Apri il catalogo di Lella</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-gate">
+    <div class="panel gate">
+      <div id="gatePic"></div>
+      <h2>Controllo degli elfi</h2>
+      <p>Prima di aprire il catalogo gli elfi devono essere sicuri che tu sia proprio Super Lella. Rispondi alla domanda segreta.</p>
+      <form id="gateForm" autocomplete="off">
+        <label for="ans" id="gateQ"></label>
+        <input id="ans" name="ans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Scrivi qui la risposta">
+        <button class="primary" type="submit">Conferma</button>
+      </form>
+      <p id="gateMsg" role="status"></p>
+    </div>
+  </section>
+
+  <section class="screen" id="s-shop">
+    <div class="top">
+      <h2>Il catalogo di Super Lella</h2>
+      <p class="lead" style="margin:0">Prodotti veri, scelti dagli elfi. Tocca il regalo che vuoi.</p>
+      <div class="tries" id="tries"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="screen" id="s-color">
+    <h2>Ottima scelta, Super Lella!</h2>
+    <p class="lead">Questa è disponibile. Le renne approvano, gli elfi pure. Ora configurala come vuoi tu.</p>
+    <div class="panel pdp">
+      <div class="shot"><img id="bigImg" alt="Lampada Cindy di Kartell"></div>
+      <div>
+        <div class="by">Kartell · design Ferruccio Laviani</div>
+        <h3>Cindy</h3>
+        <p class="small" style="margin-top:6px">La classica abat-jour anni '70, ripensata in tecnopolimero metallizzato: paralume e base sembrano metallo lucido.</p>
+        <div class="cost"><span class="free">Gratis per Lella</span><s>286,00 €</s></div>
+        <div class="col">Colore: <b id="cname"></b></div>
+        <div class="sws" id="sws" role="group" aria-label="Colori"></div>
+        <button class="primary" id="confirm">Aggiungi al sacco di Babbo Natale</button>
+        <div style="margin-top:12px"><button class="ghost" id="back">Torna al catalogo</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen done" id="s-done">
+    <div id="gift" class="gift">
+      <h1>È arrivato un pacco!</h1>
+      <button id="giftBtn" aria-label="Scarta il pacco">
+        <svg viewBox="0 0 200 220" aria-hidden="true">
+          <g id="giftBody">
+            <rect x="22" y="88" width="156" height="120" rx="10" fill="#c8102e"/>
+            <rect x="22" y="88" width="156" height="120" rx="10" fill="none" stroke="#8e0b20" stroke-width="3"/>
+            <rect x="88" y="88" width="24" height="120" fill="#f4c34d"/>
+            <circle cx="56" cy="130" r="5" fill="#fff" opacity=".7"/><circle cx="150" cy="170" r="5" fill="#fff" opacity=".7"/><circle cx="60" cy="182" r="4" fill="#fff" opacity=".7"/><circle cx="145" cy="118" r="4" fill="#fff" opacity=".7"/>
+          </g>
+          <g id="lid">
+            <path d="M100 58c-12-30-52-36-52-12 0 16 34 14 52 12zM100 58c12-30 52-36 52-12 0 16-34 14-52 12z" fill="#f4c34d" stroke="#c2902a" stroke-width="3"/>
+            <rect x="12" y="58" width="176" height="34" rx="8" fill="#e01e3c" stroke="#8e0b20" stroke-width="3"/>
+            <rect x="88" y="58" width="24" height="34" fill="#f4c34d"/>
+            <circle cx="100" cy="58" r="9" fill="#e0a92d"/>
+          </g>
+        </svg>
+      </button>
+      <p id="giftMsg">Tocca il pacco per scartarlo</p>
+    </div>
+    <h1 id="doneTitle" class="hidden">Ordine confermato, Super Lella!</h1>
+    <div class="panel hidden" id="donePanel">
+      <div class="shot"><img id="doneImg" alt="La Cindy scelta"></div>
+      <div class="receipt" id="receipt"></div>
+      <p>Babbo Natale ha preso nota. La consegna è affidata a Lapo, il suo elfo di fiducia, che ti vuole tantissimo bene.</p>
+      <p class="small">Manda la tua scelta a Lapo, così può procedere con l'ordine.</p>
+      <div class="row">
+        <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Invia la scelta su WhatsApp</a>
+        <button class="ghost" id="copy">Copia il messaggio</button>
+      </div>
+      <p class="small" id="copied" style="margin-top:10px;min-height:1.4em"></p>
+      <button class="ghost" id="restart">Cambia colore</button>
+    </div>
+    <p class="credits hidden" id="credits">Foto: Cindy da kartell.com; altre da Wikimedia Commons: GlobalGemology (CC BY-SA 4.0), Mauzile (CC BY-SA 4.0), Elekes Andor (CC BY 4.0), Makimonaco (CC BY-SA 3.0), Elsie Hui (CC BY 2.0), Wittylama (CC BY-SA 4.0), Sgt. Terrell Mason, U.S. Army (pubblico dominio), vallgall (CC BY-SA 2.0), Scott Bauer USDA (pubblico dominio), Patrick Verdier, בר (CC BY-SA 3.0), Elya (CC BY-SA 3.0), Yvette Religioso-Ilagan (CC BY 2.0), Besentermine (CC BY-SA 4.0), Fabuio (CC BY-SA 4.0), Gregory H. Revera (CC BY-SA 3.0), Nostrifikator (CC BY-SA 3.0), Benh Lieu Song (pubblico dominio), Soberian/Osh33m (CC BY-SA 4.0), Dcrjsr (CC BY 3.0), Leonardo da Vinci (pubblico dominio), Eric Hunt (CC BY 2.5), Juliana da Costa José (CC BY-SA 3.0), Pet Rock Net (CC BY-SA 3.0), Diliff (CC BY-SA 2.5), Samuel Blanc (CC BY-SA 3.0).</p>
+  </section>
+
+  <footer>Buon Natale, Super Lella ❤ Lapo</footer>
+</main>
+
+<button id="mute" aria-label="Disattiva i suoni" aria-pressed="false"></button>
+
+<div id="toast" role="status">
+  <b>Novità dal Polo Nord!</b>
+  <p>Il regalo misterioso è appena arrivato in magazzino. Chissà cos'è…</p>
+  <button class="primary" id="toastGo">Fammelo vedere</button>
+</div>
+
+<div id="pop" role="dialog" aria-modal="true" aria-labelledby="popT">
+  <div class="box">
+    <div id="popPic"></div>
+    <h2 id="popT"></h2>
+    <p id="popM"></p>
+    <button class="primary" id="popOk">Va bene, scelgo altro</button>
+  </div>
+</div>
+
+<script>
+{
+/* ====== DOMANDA SEGRETA ====== */
+const GATE = {
+  q: "Cosa ti dice sempre Lapo che sei?",
+  answers: ["porca", "una porca", "sei una porca", "porca!", "la mia porca"],          // risposte accettate (maiuscole, accenti e spazi non contano)
+  hint: "Indizio degli elfi: sono due parole, la seconda inizia con P… e fa oink oink 🐷"
+};
+/* ============================= */
+
+const REVEAL_AFTER = 3; // dopo quanti tentativi sbagliati la Cindy compare nel catalogo
+const HINT_AFTER = 7;   // dopo quanti tentativi sbagliati la Cindy "brilla"
+
+// colori originali Kartell Cindy (codici dal sito Kartell)
+const COLORS = [
+  {n:"platino", c:"KARG9100M1"},
+  {n:"oro scuro", c:"KARG9100M2"},
+  {n:"blu", c:"KARG9100M5"},
+  {n:"rosa fucsia", c:"KARG9100M6"},
+  {n:"grigio canna di fucile", c:"KARG9100M7"},
+  {n:"viola", c:"KARG9100M8"}
+];
+const photo = c => `img/cindy-${c.c.slice(-2)}.jpg`;
+const swatch = c => `img/sw-${c.c.slice(-2)}.jpg`;
+
+const ic = {
+  reindeer:'<svg viewBox="0 0 100 100"><path d="M30 20c-6-8-4-14 0-16 0 6 4 8 6 10 0-6 4-10 8-10-2 6 0 12-4 18zM70 20c6-8 4-14 0-16 0 6-4 8-6 10 0-6-4-10-8-10 2 6 0 12 4 18z" fill="#8a5a2b"/><ellipse cx="50" cy="52" rx="24" ry="28" fill="#b5793f"/><ellipse cx="50" cy="66" rx="14" ry="11" fill="#e8c9a0"/><circle cx="41" cy="46" r="3.5" fill="#2a0d12"/><circle cx="59" cy="46" r="3.5" fill="#2a0d12"/><circle cx="50" cy="60" r="7" fill="#e0262f"/><path d="M42 72q8 5 16 0" stroke="#2a0d12" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
+  santa:'<svg viewBox="0 0 100 100"><path d="M24 40c4-20 22-30 44-22l14 16-8 4z" fill="#e0262f"/><circle cx="82" cy="36" r="7" fill="#fff"/><rect x="20" y="38" width="56" height="10" rx="5" fill="#fff"/><ellipse cx="48" cy="58" rx="20" ry="14" fill="#f5c9a8"/><path d="M26 60c0 22 12 32 22 32s22-10 22-32c-6 8-14 10-22 10s-16-2-22-10z" fill="#fff"/><circle cx="41" cy="55" r="2.5" fill="#2a0d12"/><circle cx="55" cy="55" r="2.5" fill="#2a0d12"/><path d="M40 68q8-6 16 0" stroke="#ccc" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="48" cy="62" r="4" fill="#e8907a"/></svg>',
+  elf:'<svg viewBox="0 0 100 100"><path d="M30 42 52 6l20 36z" fill="#2f9a5c"/><circle cx="52" cy="6" r="5" fill="#f4c34d"/><rect x="26" y="38" width="50" height="9" rx="4" fill="#b0182c"/><ellipse cx="51" cy="64" rx="22" ry="22" fill="#f5c9a8"/><path d="M29 60l-12-8 6 16zM73 60l12-8-6 16z" fill="#f5c9a8"/><circle cx="43" cy="60" r="3" fill="#2a0d12"/><circle cx="59" cy="60" r="3" fill="#2a0d12"/><path d="M42 74q9-6 18 0" stroke="#2a0d12" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'
+};
+
+const items = [
+  {id:"ring", img:"img/ring.jpg", b:"Alta gioielleria", n:"Anello con diamanti e tormalina", p:"€ 85.000", t:"Ops, Babbo Natale ha un problema", m:"L'ha scambiato per un cubetto di ghiaccio e l'ha messo nel suo spritz. Scusa, Lella.", who:"santa"},
+  {id:"patata", img:"img/patata.jpg", b:"Agricoltura bio", n:"Patata premium", p:"€ 0,40", t:"Le renne se la sono mangiata", m:"Dicono che era il loro spuntino per il viaggio. E poi, Lella, sei troppo super per una patata.", who:"reindeer"},
+  {id:"maldive", img:"img/maldive.jpg", b:"Viaggi", n:"Due settimane alle Maldive", p:"€ 9.800", t:"Le renne non vogliono", m:"Dicono che con la pelliccia alle Maldive si sciolgono. Anche se ci fosse Super Lella ad aspettarle.", who:"reindeer"},
+  {id:"ferrari", img:"img/ferrari.jpg", b:"Ferrari", n:"F8 Tributo rossa", p:"€ 250.000", t:"Non entra nella slitta", m:"Ci abbiamo provato in tutti i modi. Rudolph si è anche fatto male a uno zoccolo.", who:"reindeer"},
+  {id:"carta", img:"img/carta.jpg", b:"Casa", n:"Carta igienica, rotolo singolo", p:"€ 0,99", t:"Riservata a Babbo Natale", m:"Dopo tutti i biscotti e il latte lasciati sotto gli alberi del mondo… ne ha bisogno lui. Fidati, Lella.", who:"santa"},
+  {id:"birkin", img:"img/birkin.jpg", b:"Hermès", n:"Borsa Birkin rosa", p:"€ 30.000", t:"Lista d'attesa: 6 anni", m:"Vale per tutti, anche per Babbo Natale. Gli elfi hanno detto che sei super, ma non così tanto da saltare la fila.", who:"elf"},
+  {id:"pizza", img:"img/pizza.jpg", b:"Cucina internazionale", n:"Pizza con l'ananas", p:"€ 9,50", t:"Bloccata alla dogana", m:"Gli elfi italiani si sono incatenati alla slitta per protesta. Lella, è per il tuo bene.", who:"elf"},
+  {id:"luna", img:"img/luna.jpg", b:"Spazio", n:"La Luna (intera)", p:"Inestimabile", t:"Troppo lontana", m:"Le renne ci arrivano anche, ma lassù non c'è un posto dove parcheggiare la slitta.", who:"reindeer"},
+  {id:"carbone", img:"img/carbone.jpg", b:"Polo Nord", n:"Sacchetto di carbone", p:"€ 2,00", t:"Non è per te", m:"Babbo Natale ha controllato la lista due volte: Lella è stata troppo brava. Il carbone va ai cattivi.", who:"santa"},
+  {id:"pandoro", img:"img/pandoro.jpg", b:"Pasticceria", n:"Pandoro con zucchero a velo", p:"€ 12,00", t:"Ne è rimasta solo la scatola", m:"Lapo giura di non saperne niente. Però ha lo zucchero a velo sul maglione.", who:"santa"},
+  {id:"eiffel", img:"img/eiffel.jpg", b:"Parigi", n:"Torre Eiffel", p:"€ 1 miliardo", t:"La Francia ha detto «non»", m:"Ci abbiamo provato con un croissant come caparra. Non è bastato.", who:"santa"},
+  {id:"ps5", img:"img/ps5.png", white:true, b:"Sony", n:"PlayStation 5", p:"€ 549", t:"Sequestrata dagli elfi", m:"La stanno provando da tre settimane e non escono più dal laboratorio. La produzione dei giocattoli è ferma.", who:"elf"},
+  {id:"lama", img:"img/lama.jpg", b:"Animali", n:"Lama da compagnia", p:"€ 1.800", t:"Rapporti interrotti", m:"Il lama ha sputato a Rudolph. Le renne non vogliono più viaggiare con lui.", who:"reindeer"},
+  {id:"scopa", img:"img/scopa.jpg", white:true, b:"Usato garantito", n:"Scopa volante della Befana", p:"Prezzo da concordare", t:"La Befana non la presta", m:"Le serve il 6 gennaio. E l'ultima volta che l'ha prestata gliel'hanno riportata senza un rametto.", who:"santa"},
+  {id:"gioconda", img:"img/gioconda.jpg", b:"Leonardo da Vinci", n:"La Gioconda (originale)", p:"Non in vendita", t:"Lei non vuole partire", m:"Ha guardato Babbo Natale con quel mezzo sorriso e lui ha capito subito: resta al Louvre.", who:"santa"},
+  {id:"cavolini", img:"img/cavolini.jpg", b:"Orto", n:"Cavolini di Bruxelles, 1 kg", p:"€ 3,90", t:"Gli elfi si rifiutano", m:"Hanno detto che non li toccano nemmeno con i guanti. Per Super Lella solo cose buone.", who:"elf"},
+  {id:"yacht", img:"img/yacht.jpg", b:"Nautica", n:"Yacht di 40 metri", p:"€ 18 milioni", t:"Le renne non sanno nuotare", m:"E la slitta, in acqua, galleggia malissimo. Abbiamo controllato.", who:"reindeer"},
+  {id:"calzini", img:"img/calzini.jpg", b:"Moda", n:"Calzini con le dita, a righe", p:"€ 7,90", t:"Requisiti dalle renne", m:"Le renne hanno quattro zampe e al Polo Nord fa freddo. Hanno detto che a te ne prendono un paio l'anno prossimo.", who:"reindeer"},
+  {id:"sasso", img:"img/sasso.jpg", b:"Animali (più o meno)", n:"Sasso da compagnia", p:"€ 19,99", t:"È scappato", m:"Non sporca e non abbaia, però è scappato. Non chiederci come.", who:"elf"},
+  {id:"colosseo", img:"img/colosseo.jpg", b:"Roma", n:"Il Colosseo (usato)", p:"Trattabile", t:"Manca un pezzo", m:"Anzi, ne mancano parecchi. E comunque il Comune di Roma non lo vende.", who:"santa"},
+  {id:"castello", img:"img/castello.jpg", b:"Baviera", n:"Castello delle fiabe", p:"€ 300 milioni", t:"Non passa dal camino", m:"Babbo Natale ci ha provato da sopra e da sotto. Rudolph dice che comunque è pieno di spifferi.", who:"santa"},
+  {id:"pinguino", img:"img/pinguino.jpg", b:"Antartide", n:"Pinguino imperatore", p:"€ 0 (ma mangia tanto)", t:"Non prende ordini", m:"Dice che casa tua è troppo calda. E poi è un imperatore: i regali li riceve, non li fa.", who:"reindeer"},
+  {id:"lamp", img:"img/cindy-M6.jpg", white:true, b:"Kartell", n:"Lampada Cindy", p:"Disponibile", lamp:true},
+  {id:"baci", img:"img/baci.jpg", b:"Perugina", n:"Bacio gigante (6 tonnellate)", p:"€ 39.000", t:"Gli elfi lo stanno mangiando", m:"Sono arrivati a metà e hanno trovato solo il bigliettino. C'è scritto: «Lella è la migliore». E comunque i baci veri te li dà Lapo, quelli non finiscono mai.", who:"elf"}
+];
+const extra = [
+  ["Babbo Natale è in ritardo","Sta ancora cercando parcheggio per la slitta. Prova con un altro regalo, Lella."],
+  ["Le renne hanno detto di no","Hanno indetto uno sciopero: vogliono più carote. Persino per Super Lella."],
+  ["Rudolph ha starnutito sull'ordine","Il modulo è diventato illeggibile. Riprova con qualcos'altro."],
+  ["L'ha già preso la Befana","Lei arriva dopo, ma prenota prima. Furba."],
+  ["Il magazzino del Polo Nord è chiuso","Gli elfi sono in pausa cioccolata calda. Tornano a marzo."]
+];
+const whoX = ["santa","reindeer","reindeer","elf","elf"];
+
+const st = {step:"intro", tries:0, no:[], seen:{}, color:3};
+const $ = i => document.getElementById(i);
+
+function show(s){
+  st.step = s;
+  document.querySelectorAll(".screen").forEach(e=>e.classList.toggle("on", e.id==="s-"+s));
+  if(s==="shop") renderShop();
+  if(s==="color") renderColor();
+  if(s==="done") renderDone();
+  scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderShop(){
+  const open = st.tries >= REVEAL_AFTER;
+  $("grid").innerHTML = items.map(it=> it.lamp && !open ? `
+    <button class="item mystery" data-id="mistero">
+      <span class="mysimg"><span>?</span></span>
+      <span class="brand">Polo Nord</span><b>Regalo misterioso</b><span class="price">In arrivo…</span>
+    </button>` : `
+    <button class="item ${st.no.includes(it.id)?'no':''} ${it.lamp?'new':''} ${it.lamp&&!st.newShown?'appear':''} ${it.lamp&&st.tries>=HINT_AFTER?'hint':''}" data-id="${it.id}" ${it.lamp?'id="cindyCard"':''}>
+      <img src="${it.img}" alt="${it.n}" class="${it.white?'white':''}" ${it.pos?`style="object-position:${it.pos}"`:''}>
+      <span class="brand">${it.b}</span><b>${it.n}</b><span class="price">${it.p}</span>
+    </button>`).join('');
+  if(open) st.newShown = true;
+  $("tries").textContent = st.tries ? `Tentativi falliti di Lella: ${st.tries}` : "";
+}
+
+function pick(id, el){
+  $("toast").classList.remove("on");
+  if(id==="mistero"){
+    sfx.tap(); el.classList.add("shake");
+    setTimeout(()=>{
+      $("popPic").innerHTML = ic.elf;
+      $("popT").textContent = "È ancora in viaggio";
+      $("popM").textContent = "Gli elfi lo stanno ancora impacchettando. Intanto guarda gli altri regali, Lella: magari tra poco arriva.";
+      $("popOk").textContent = "Va bene, aspetto";
+      $("pop").classList.add("on"); $("popOk").focus();
+    }, 350);
+    return;
+  }
+  const it = items.find(x=>x.id===id);
+  if(it.lamp){ sfx.reveal(); show("color"); return; }
+  let t=it.t, m=it.m, who=it.who;
+  if(st.seen[id]){ const k=st.tries%extra.length; [t,m]=extra[k]; who=whoX[k]; }
+  st.seen[id]=1; st.tries++;
+  if(!st.no.includes(id)) st.no.push(id);
+  el.classList.add("shake");
+  sfx.wrong();
+  setTimeout(()=>{
+    $("popPic").innerHTML = ic[who];
+    $("popT").textContent = t; $("popM").textContent = m;
+    $("popOk").textContent = st.tries>=HINT_AFTER ? "Uff, va bene… scelgo altro" : "Va bene, scelgo altro";
+    $("pop").classList.add("on"); $("popOk").focus();
+  },350);
+}
+function closePop(){
+  $("pop").classList.remove("on"); renderShop();
+  if(st.tries === REVEAL_AFTER && !st.revealed){
+    st.revealed = true;
+    setTimeout(()=>{ $("toast").classList.add("on"); sfx.reveal(); }, 400);
+  }
+}
+function goCindy(){
+  $("toast").classList.remove("on");
+  const c = $("cindyCard");
+  if(c){ c.scrollIntoView({behavior:"smooth", block:"center"}); c.classList.add("pulse"); setTimeout(()=>c.classList.remove("pulse"),2400); }
+}
+
+function renderColor(){
+  const c = COLORS[st.color];
+  $("bigImg").src = photo(c);
+  $("bigImg").alt = `Lampada Cindy di Kartell, colore ${c.n}`;
+  $("cname").textContent = c.n;
+  $("sws").innerHTML = COLORS.map((x,i)=>`<button class="sw" aria-label="${x.n}" title="${x.n}" aria-pressed="${i===st.color}" data-i="${i}"><img src="${swatch(x)}" alt=""></button>`).join('');
+}
+
+function msg(){ const c=COLORS[st.color]; return `Elfo Lapo, ho scelto il mio regalo di Natale: lampada Cindy di Kartell, colore ${c.n} (codice ${c.c}). Firmato: Super Lella ❤`; }
+
+/* --- suoni (generati dal browser, nessun file) --- */
+let ac = null, muted = false;
+function audio(){
+  if(!ac){
+    try{ if(navigator.audioSession) navigator.audioSession.type = "playback"; }catch{}   // iPhone: suona anche con l'interruttore silenzioso
+    try{ ac = new (window.AudioContext||window.webkitAudioContext)(); }catch{ return null; }
+  }
+  if(ac.state !== "running" && ac.state !== "closed") ac.resume().catch(()=>{});
+  return ac;
+}
+/* Sblocco audio per telefoni: va fatto dentro un tocco dell'utente.
+   Un <audio> silenzioso in loop porta l'iPhone in modalità "riproduzione multimediale",
+   così la musica si sente anche con l'interruttore laterale su silenzioso. */
+let unlocked = false, keepAlive = null;
+function silentWav(){
+  const sr = 8000, n = sr/2, b = new ArrayBuffer(44+n*2), v = new DataView(b), w = (o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,"RIFF"); v.setUint32(4,36+n*2,true); w(8,"WAVEfmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,sr,true); v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,n*2,true);
+  return URL.createObjectURL(new Blob([b], {type:"audio/wav"}));
+}
+function unlockAudio(){
+  const a = audio(); if(!a) return;
+  if(!unlocked){
+    unlocked = true;
+    try{ const s = a.createBufferSource(); s.buffer = a.createBuffer(1, 1, 22050); s.connect(a.destination); s.start(0); }catch{}
+    try{ keepAlive = new Audio(silentWav()); keepAlive.loop = true; keepAlive.setAttribute("playsinline",""); keepAlive.play().catch(()=>{}); }catch{}
+  }
+}
+["pointerdown","touchend","click","keydown"].forEach(ev=>document.addEventListener(ev, ()=>{ unlockAudio(); if(ac && !muted && ac.state !== "running") ac.resume().catch(()=>{}); }, {capture:true, passive:true}));
+function note(f, t, d, type="triangle", v=.18, out=null){
+  const a = audio(); if(!a || muted) return;
+  const o = a.createOscillator(), g = a.createGain(), s = a.currentTime + t;
+  o.type = type; o.frequency.setValueAtTime(f, s);
+  g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s+.015); g.gain.exponentialRampToValueAtTime(.0008, s+d);
+  o.connect(g).connect(out || a.destination); o.start(s); o.stop(s+d+.05);
+}
+function bell(f, t, d=.9, v=.14, out=null){ note(f,t,d,"sine",v,out); note(f*2.01,t,d*.6,"sine",v*.35,out); note(f*3.02,t,d*.3,"sine",v*.15,out); }
+let noiseBuf = null;
+function noise(t, d, f, v, out=null, q=1.2){ // fruscio filtrato (sonagli, respiro)
+  const a = audio(); if(!a || muted) return;
+  if(!noiseBuf){ noiseBuf = a.createBuffer(1, a.sampleRate, a.sampleRate); const ch = noiseBuf.getChannelData(0); for(let i=0;i<ch.length;i++) ch[i] = Math.random()*2-1; }
+  const n = a.createBufferSource(), bp = a.createBiquadFilter(), g = a.createGain(), s = a.currentTime + t;
+  n.buffer = noiseBuf; bp.type = "bandpass"; bp.frequency.value = f; bp.Q.value = q;
+  g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s+.01); g.gain.exponentialRampToValueAtTime(.0008, s+d);
+  n.connect(bp).connect(g).connect(out || a.destination); n.start(s, Math.random()*.5); n.stop(s+d+.05);
+}
+function sleigh(t, v=.05, out=null){ noise(t,.18,7000,v,out,.8); for(let i=0;i<3;i++) note(3500+Math.random()*1500, t+i*.02, .12, "sine", v*.25, out); }
+
+/* --- risata di Babbo Natale: "Oh, oh, oh!" sintetizzata con le formanti della vocale O --- */
+function santaLaugh(t0=0){
+  const a = audio(); if(!a || muted) return;
+  const out = a.createGain(); out.gain.value = 1; out.connect(a.destination);
+  const pitch = [150, 132, 112];
+  pitch.forEach((p, i)=>{
+    const s = a.currentTime + t0 + i*.36, d = i===2 ? .5 : .28;
+    noise(t0 + i*.36, .09, 1400, .05, out, .7);                 // la "h" iniziale, un soffio
+    const o = a.createOscillator(); o.type = "sawtooth";
+    o.frequency.setValueAtTime(p*1.08, s+.04); o.frequency.exponentialRampToValueAtTime(p*.86, s+.04+d);
+    const vib = a.createOscillator(), vg = a.createGain(); vib.frequency.value = 5.5; vg.gain.value = p*.02; vib.connect(vg).connect(o.frequency);
+    const env = a.createGain();
+    env.gain.setValueAtTime(0, s+.04); env.gain.linearRampToValueAtTime(.55, s+.09); env.gain.setValueAtTime(.55, s+.04+d*.6); env.gain.exponentialRampToValueAtTime(.001, s+.04+d);
+    const lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1300;
+    o.connect(lp).connect(env);
+    [[480, 6, .9], [820, 8, .45], [2800, 12, .05]].forEach(([f, q, g])=>{   // formanti F1, F2, F3 di una O scura
+      const bp = a.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = f; bp.Q.value = q;
+      const gg = a.createGain(); gg.gain.value = g; env.connect(bp).connect(gg).connect(out);
+    });
+    o.start(s); o.stop(s+d+.15); vib.start(s); vib.stop(s+d+.15);
+  });
+  for(let i=0;i<10;i++) sleigh(t0 + .1 + i*.12, .045);          // sonagli della slitta
+}
+
+/* --- musichetta di sottofondo: "We Wish You a Merry Christmas" (tradizionale, pubblico dominio) --- */
+const N = {D4:293.66,E4:329.63,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25, G2:98,A2:110,B2:123.47,C3:130.81,D3:146.83,E3:164.81};
+const SONG = { beat:.36, // [nota, durata in battiti] in 3/4, 8 battute
+  mel: [["G4",1],["G4",.5],["A4",.5],["G4",.5],["Fs4",.5], ["E4",1],["E4",1],["E4",1], ["A4",1],["A4",.5],["B4",.5],["A4",.5],["G4",.5], ["Fs4",1],["D4",1],["D4",1],
+        ["B4",1],["B4",.5],["C5",.5],["B4",.5],["A4",.5], ["G4",1],["E4",1],["D4",.5],["D4",.5], ["E4",1],["A4",1],["Fs4",1], ["G4",2],["D4",1]],
+  bass: ["G2","C3","A2","D3","B2","E3","C3","G2"]
+};
+let music = { on:false, bus:null, next:0, loop:0, timer:null };
+function musicBus(){ const a = audio(); if(!a) return null; if(!music.bus){ music.bus = a.createGain(); music.bus.gain.value = 1.5; music.bus.connect(a.destination); } return music.bus; }
+function scheduleLoop(start){
+  const a = audio(), bus = musicBus(), b = SONG.beat, alt = music.loop % 2 === 1;
+  const rel = x => x - a.currentTime;
+  let t = start;
+  for(const [n, l] of SONG.mel){ const f = N[n]*(alt?1:2); bell(f, rel(t), Math.max(.5, l*b*1.8), alt?.11:.09, bus); t += l*b; }
+  SONG.bass.forEach((n, i)=>{
+    const s = start + i*3*b;
+    note(N[n], rel(s), 3*b*.95, "triangle", .07, bus);
+    note(N[n]*2, rel(s+b), b*.7, "sine", .025, bus); note(N[n]*3, rel(s+2*b), b*.7, "sine", .02, bus);   // um-pa-pa
+    if(alt) for(let k=0;k<3;k++) sleigh(rel(s+k*b), .02, bus);
+  });
+  music.loop++;
+  return start + 24*b + (music.loop % 2 === 0 ? 3*b : 0);    // piccola pausa ogni due giri
+}
+function startMusic(delay=0){
+  const a = audio(); if(!a || music.on) return;
+  music.on = true; musicBus();
+  music.next = a.currentTime + delay + .1;
+  const tick = ()=>{ if(!music.on || muted || document.hidden) return; const a = audio(); if(music.next < a.currentTime) music.next = a.currentTime + .1; if(music.next - a.currentTime < 1.5) music.next = scheduleLoop(music.next); };
+  tick(); music.timer = setInterval(tick, 400);
+}
+function duckMusic(sec){ const a = audio(); if(!a || !music.bus) return; const g = music.bus.gain, s = a.currentTime; g.cancelScheduledValues(s); g.setValueAtTime(g.value, s); g.linearRampToValueAtTime(.15, s+.3); g.setValueAtTime(.15, s+sec); g.linearRampToValueAtTime(1.5, s+sec+1.5); }
+document.addEventListener("visibilitychange",()=>{ if(!ac) return; if(document.hidden){ ac.suspend(); if(keepAlive) keepAlive.pause(); } else if(!muted){ ac.resume().catch(()=>{}); if(keepAlive) keepAlive.play().catch(()=>{}); } });
+function slide(f1, f2, t, d, v=.16){
+  const a = audio(); if(!a || muted) return;
+  const o = a.createOscillator(), g = a.createGain(), s = a.currentTime + t;
+  o.type = "sawtooth"; o.frequency.setValueAtTime(f1, s); o.frequency.linearRampToValueAtTime(f2, s+d);
+  const lp = a.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value = 900;
+  g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s+.03); g.gain.setValueAtTime(v, s+d*.8); g.gain.linearRampToValueAtTime(0, s+d);
+  o.connect(lp).connect(g).connect(a.destination); o.start(s); o.stop(s+d+.05);
+}
+const sfx = {
+  tap(){ bell(1568,0,.35,.08); bell(2093,.06,.35,.06); },
+  wrong(){ duckMusic(1.8); slide(392,370,0,.32); slide(370,349,.34,.32); slide(349,330,.68,.32); slide(330,300,1.02,.9); },  // trombone triste
+  reveal(){ [1047,1319,1568,2093,2637].forEach((f,i)=>bell(f,i*.09,.8,.1)); },
+  gateOk(){ [784,988,1175,1568].forEach((f,i)=>bell(f,i*.1,.7,.12)); },
+  gateNo(){ note(160,0,.18,"square",.08); note(140,.2,.28,"square",.08); },
+  shake(){ for(let i=0;i<6;i++) bell(2400+Math.random()*900, i*.045, .25, .05); },
+  win(){ // Jingle Bells (melodia tradizionale, pubblico dominio)
+    duckMusic(8.6); santaLaugh(7.3);
+    const E=659,D=587,C=523,G=784,F=698, q=.22;
+    const m=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2]];
+    let t=0; for(const [f,l] of m){ bell(f,t,l*q*1.6,.13); note(f/2,t,l*q*.9,"triangle",.05); t+=l*q; }
+    [0,.5,1,1.5,2,2.5,3,3.5].forEach(x=>bell(3136,x*q*4,.15,.03));
+  }
+};
+const SPK = on => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/>${on?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`;
+function renderMute(){ $("mute").innerHTML = SPK(!muted); $("mute").setAttribute("aria-pressed", muted); $("mute").setAttribute("aria-label", muted?"Attiva i suoni":"Disattiva i suoni"); }
+$("mute").addEventListener("click", ()=>{
+  muted = !muted; renderMute();
+  const a = audio();
+  if(music.bus && a){ const g = music.bus.gain; g.cancelScheduledValues(a.currentTime); g.setValueAtTime(muted ? 0 : 1.5, a.currentTime); }
+  if(!muted){ sfx.tap(); startMusic(.3); }
+});
+renderMute();
+
+/* --- domanda segreta --- */
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+const gateNo = ["Mmm… gli elfi ti guardano con sospetto. Riprova.","Sbagliato! A Rudolph si è acceso il naso d'allarme.","Gli elfi stanno chiamando la sicurezza (un pinguino). Ultima possibilità…","Va bene, gli elfi sono buoni: ecco un aiutino."];
+let gateTries = 0;
+$("gateQ").textContent = GATE.q;
+$("gatePic").innerHTML = ic.elf;
+$("gateForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const v = norm($("ans").value);
+  if(!v) return;
+  if(GATE.answers.some(a=>norm(a)===v)){
+    sfx.gateOk();
+    $("gateMsg").className="ok"; $("gateMsg").textContent = "Identità confermata: sei proprio Super Lella! Apro il catalogo…";
+    $("ans").disabled = true;
+    setTimeout(()=>show("shop"), 1400);
+  } else {
+    sfx.gateNo(); gateTries++;
+    $("gateMsg").className="";
+    $("gateMsg").textContent = gateNo[Math.min(gateTries-1, gateNo.length-1)] + (gateTries>=3 ? " " + GATE.hint : "");
+    $("ans").select();
+  }
+});
+
+/* --- pacco da scartare --- */
+let giftTaps = 0;
+const giftSteps = ["Ancora un po'…","Ci sei quasi, Lella!"];
+$("giftBtn").addEventListener("click", ()=>{
+  if(giftTaps >= 3) return;
+  giftTaps++;
+  const svg = $("giftBtn");
+  if(giftTaps < 3){
+    sfx.shake();
+    svg.classList.remove("wiggle"); void svg.offsetWidth; svg.classList.add("wiggle");
+    $("giftMsg").textContent = giftSteps[giftTaps-1];
+    return;
+  }
+  $("gift").classList.add("open");
+  $("giftMsg").textContent = "";
+  sfx.win(); burst();
+  setTimeout(()=>{
+    $("gift").hidden = true;
+    $("doneTitle").classList.remove("hidden");
+    $("donePanel").classList.remove("hidden");
+    $("credits").classList.remove("hidden");
+    burst();
+  }, 1200);
+});
+
+function renderDone(){
+  const c = COLORS[st.color];
+  $("doneImg").src = photo(c);
+  $("receipt").innerHTML = `<div><span>Articolo</span><b>Kartell Cindy</b></div><div><span>Colore</span><b>${c.n}</b></div><div><span>Codice</span><b>${c.c}</b></div><div><span>Destinataria</span><b>Super Lella</b></div><div><span>Tentativi prima di arrivarci</span><b>${st.tries}</b></div><div><span>Consegna</span><b>Elfo Lapo</b></div>`;
+  $("wa").href = "https://wa.me/?text=" + encodeURIComponent(msg());
+  $("copied").textContent = "";
+  if(giftTaps >= 3) burst();
+}
+
+$("go").addEventListener("click", ()=>{ audio(); santaLaugh(.05); startMusic(1.6); show("gate"); setTimeout(()=>$("ans").focus({preventScroll:true}), 500); });
+$("grid").addEventListener("click", e=>{ const b=e.target.closest(".item"); if(b) pick(b.dataset.id,b); });
+$("popOk").addEventListener("click", closePop);
+$("toastGo").addEventListener("click", goCindy);
+$("pop").addEventListener("click", e=>{ if(e.target.id==="pop") closePop(); });
+addEventListener("keydown", e=>{ if(e.key==="Escape" && $("pop").classList.contains("on")) closePop(); });
+$("sws").addEventListener("click", e=>{ const b=e.target.closest(".sw"); if(b){ st.color=+b.dataset.i; sfx.tap(); renderColor(); } });
+$("confirm").addEventListener("click", ()=>{ sfx.tap(); show("done"); });
+$("back").addEventListener("click", ()=>show("shop"));
+$("restart").addEventListener("click", ()=>show("color"));
+$("copy").addEventListener("click", async ()=>{
+  try{ await navigator.clipboard.writeText(msg()); $("copied").textContent="Copiato! Ora incollalo in chat all'elfo."; }
+  catch{ $("copied").textContent = msg(); }
+});
+
+// precarica le foto dei colori, così il cambio è immediato
+COLORS.forEach(c=>{ const i=new Image(); i.src=photo(c); });
+
+/* neve e coriandoli */
+const cv = $("snow"), cx = cv.getContext("2d");
+let flakes = [], party = [], W=0, H=0;
+function size(){ W=cv.width=innerWidth; H=cv.height=innerHeight; flakes = Array.from({length:Math.round(W/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,s:Math.random()*.7+.3,w:Math.random()*6})); }
+function burst(){ const cols=["#f4c34d","#fff","#2f9a5c","#ff8a98"]; party = Array.from({length:140},()=>({x:W/2,y:H/3,vx:(Math.random()-.5)*12,vy:Math.random()*-12-2,c:cols[Math.random()*4|0],r:Math.random()*4+2,l:130})); }
+function tick(t){
+  cx.clearRect(0,0,W,H); cx.fillStyle="#ffffffcc";
+  for(const f of flakes){ f.y+=f.s; f.x+=Math.sin((t/1000)+f.w)*.4; if(f.y>H){f.y=-5;f.x=Math.random()*W;} cx.beginPath(); cx.arc(f.x,f.y,f.r,0,7); cx.fill(); }
+  party = party.filter(p=>p.l-->0);
+  for(const p of party){ p.vy+=.3; p.x+=p.vx; p.y+=p.vy; cx.fillStyle=p.c; cx.fillRect(p.x,p.y,p.r,p.r*1.6); }
+  requestAnimationFrame(tick);
+}
+addEventListener("resize", size); size();
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(tick);
+
+/* nessuna memoria: ogni apertura riparte dall'inizio */
+}
+</script>
+</body>
+</html>
